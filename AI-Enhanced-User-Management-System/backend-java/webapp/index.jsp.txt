@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>AI-Enhanced User Management</title></head>
+<body>
+<h2>Welcome to AI-Enhanced User Management System</h2>
+<form action="UserServlet" method="post">
+    Name: <input type="text" name="name" required><br>
+    Email: <input type="email" name="email" required><br>
+    Feedback: <textarea name="feedback" required></textarea><br>
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>

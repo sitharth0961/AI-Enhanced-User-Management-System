@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Personalized Recommendations</title></head>
+<body>
+<h3>Sentiment Result:</h3>
+<p>${result}</p>
+
+<h3>Recommended Events/Activities:</h3>
+<p>${recommendations}</p>
+
+<a href="index.jsp">Go Back</a>
+</body>
+</html>

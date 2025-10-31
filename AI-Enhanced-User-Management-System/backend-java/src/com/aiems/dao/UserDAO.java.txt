@@ -1,0 +1,17 @@
+package com.aiems.dao;
+
+import com.aiems.model.User;
+import java.util.ArrayList;
+import java.util.List;
+
+public class UserDAO {
+    private static final List<User> users = new ArrayList<>();
+
+    public void saveUser(User user) {
+        users.add(user);
+    }
+
+    public List<User> getAllUsers() {
+        return users;
+    }
+}

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Feedback Analysis</title></head>
+<body>
+<h3>Feedback Received:</h3>
+<p>${feedback}</p>
+
+<form action="FeedbackServlet" method="post">
+    <input type="hidden" name="feedback" value="${feedback}">
+    <button type="submit">Analyze Sentiment</button>
+</form>
+</body>
+</html>

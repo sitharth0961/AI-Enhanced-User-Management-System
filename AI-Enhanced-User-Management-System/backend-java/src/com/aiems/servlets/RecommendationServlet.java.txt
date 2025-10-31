@@ -1,0 +1,27 @@
+package com.aiems.servlets;
+
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import java.io.*;
+import java.net.*;
+
+public class RecommendationServlet extends HttpServlet {
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String mlUrl = "http://127.0.0.1:5000/recommendations";
+        URL url = new URL(mlUrl);
+        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+        conn.setRequestMethod("GET");
+
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String recommendations = reader.readLine();
+        reader.close();
+
+        request.setAttribute("recommendations", recommendations);
+        RequestDispatcher rd = request.getRequestDispatcher("recommendations.jsp");
+        rd.forward(request, response);
+    }
+}

@@ -1,0 +1,39 @@
+package com.aiems.servlets;
+
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import java.io.*;
+import java.net.*;
+import org.json.simple.JSONObject;
+
+public class FeedbackServlet extends HttpServlet {
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String feedback = request.getParameter("feedback");
+        String mlUrl = "http://127.0.0.1:5000/sentiment";   // Flask endpoint
+
+        URL url = new URL(mlUrl);
+        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+        conn.setRequestMethod("POST");
+        conn.setRequestProperty("Content-Type", "application/json");
+        conn.setDoOutput(true);
+
+        JSONObject json = new JSONObject();
+        json.put("feedback", feedback);
+
+        try (OutputStream os = conn.getOutputStream()) {
+            os.write(json.toJSONString().getBytes());
+        }
+
+        BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        String result = reader.readLine();
+        reader.close();
+
+        request.setAttribute("result", result);
+        RequestDispatcher rd = request.getRequestDispatcher("recommendations.jsp");
+        rd.forward(request, response);
+    }
+}

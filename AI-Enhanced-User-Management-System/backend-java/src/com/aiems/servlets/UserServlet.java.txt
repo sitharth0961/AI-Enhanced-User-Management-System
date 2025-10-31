@@ -1,0 +1,27 @@
+package com.aiems.servlets;
+
+import com.aiems.dao.UserDAO;
+import com.aiems.model.User;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import java.io.IOException;
+
+public class UserServlet extends HttpServlet {
+    private final UserDAO userDAO = new UserDAO();
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String name = request.getParameter("name");
+        String email = request.getParameter("email");
+        String feedback = request.getParameter("feedback");
+
+        User user = new User(name, email, feedback);
+        userDAO.saveUser(user);
+
+        request.setAttribute("feedback", feedback);
+        RequestDispatcher rd = request.getRequestDispatcher("feedback.jsp");
+        rd.forward(request, response);
+    }
+}
